@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · AudioVisual Pro</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="lib/fonts/inter/inter.css">
+  <link rel="stylesheet" href="lib/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="lib/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="av-layout">
+
+    <!-- Menú lateral (en pantallas pequeñas se abre con el botón ☰) -->
+    <div class="av-sidebar-wrap">
+      <aside class="offcanvas-lg offcanvas-start av-sidebar" tabindex="-1" id="menuLateral" aria-label="Menú principal">
+        <div class="offcanvas-header d-lg-none">
+          <span class="text-white fw-semibold">Menú</span>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+        </div>
+        <div class="offcanvas-body">
+          <a class="av-brand d-none d-lg-flex" href="#">
+            <img src="assets/img/logo.svg" alt="" width="32" height="32" class="av-logo">
+            <span>AudioVisual <span class="av-acento">Pro</span></span>
+          </a>
+          <div class="av-seccion">ESPACIO DE TRABAJO</div>
+          <ul class="av-nav" id="menu"></ul>
+          <div class="av-menu-pie">
+            <button type="button" class="av-nav-link w-100 border-0 bg-transparent" id="btnSalirMenu">
+              <i class="bi bi-box-arrow-left" aria-hidden="true"></i><span>Cerrar sesión</span>
+            </button>
+            <small class="av-texto-suave d-block px-3 pb-3">AudioVisual Pro · Gestión integral</small>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="av-main">
+      <header class="av-topbar">
+        <button class="btn btn-light border d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
+          <i class="bi bi-list"></i>
+        </button>
+        <nav aria-label="Ubicación" class="text-secondary small">
+          <span id="migas" class="fw-semibold text-dark">Inicio</span>
+        </nav>
+        <div class="ms-auto dropdown">
+          <button class="btn btn-light border-0 d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="text-end d-none d-sm-block lh-sm">
+              <span class="d-block fw-semibold small" id="nombreUsuario">—</span>
+              <span class="d-block text-secondary" style="font-size: .75rem;" id="rolUsuario">—</span>
+            </span>
+            <span class="av-avatar" id="avatar">?</span>
+            <i class="bi bi-chevron-down small text-secondary"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button" id="btnSalir"><i class="bi bi-box-arrow-left me-2"></i>Cerrar sesión</button></li>
+          </ul>
+        </div>
+      </header>
+
+      <main id="contenido" class="av-contenido"></main>
+    </div>
+  </div>
+
+  <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/shell.js"></script>
+</body>
+</html>

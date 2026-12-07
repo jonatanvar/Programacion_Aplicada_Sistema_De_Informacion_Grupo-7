@@ -1,0 +1,20 @@
+# Activar el motor de reescritura
+RewriteEngine On
+
+# Opciones del servidor: activa todo, pero oculta el listado de archivos
+Options All -Indexes
+
+# Camuflar archivos PHP como .nas (desactivado)
+# AddType application/x-httpd-php .nas
+
+# Solo reescribir si no es un archivo ni una carpeta real
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# URL amigable con un solo parámetro
+RewriteRule ^([0-9a-zA-Z-_@./]+)$ index.php?route=$1 [QSA]
+
+# Prevenir acceso al archivo .htaccess
+<Files .htaccess>
+    Require all denied
+</Files>

@@ -237,7 +237,7 @@ class CotizacionModel extends connectionDB
             // A2: cliente no registrado
             $cliente = self::cliente($d['id_cliente']);
             if (!$cliente) {
-                return responseHTTP::status400('El cliente no está registrado. Regístrelo primero (CU-04).');
+                return responseHTTP::status400('El cliente no está registrado. Regístrelo primero.');
             }
 
             $p = self::preparar($d, $rol);
@@ -354,7 +354,7 @@ class CotizacionModel extends connectionDB
                 return responseHTTP::status400('La cotización no tiene esa versión.');
             }
             if ($ver['fecha_inicio'] < date('Y-m-d')) {
-                return responseHTTP::status400('Las fechas de esa versión ya pasaron. Cree una nueva versión con fechas vigentes (CU-07).');
+                return responseHTTP::status400('Las fechas de esa versión ya pasaron. Cree una nueva versión con fechas vigentes.');
             }
 
             // Paso 2: verificar de nuevo la disponibilidad de cada línea (CU-05)
@@ -422,7 +422,7 @@ class CotizacionModel extends connectionDB
             return responseHTTP::status201(
                 "Reserva creada a partir de la cotización $id (versión {$ver['numero_version']}). "
                 . "Reserva ID: $idReserva, estado Pendiente, total: " . number_format((float) $ver['total'], 2, '.', '')
-                . '. Registre el anticipo para confirmarla (CU-09).'
+                . '. Registre el anticipo para confirmarla.'
             );
         } catch (\PDOException $e) {
             return self::errorBD($e, 'convertir');

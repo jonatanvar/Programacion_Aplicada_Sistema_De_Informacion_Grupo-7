@@ -10,7 +10,7 @@ class CotizacionModel extends connectionDB
 {
     /* ---------- Auxiliares ---------- */
 
-    // RN-11: marca como Vencidas las cotizaciones cuya vigencia ya pasó
+    //marca como Vencidas las cotizaciones cuya vigencia ya pasó
     private static function vencer(): void
     {
         $stmt = self::getConnection()->prepare('CALL sp_cotizacion_vencer()');
@@ -45,7 +45,7 @@ class CotizacionModel extends connectionDB
         return $fila ?: null;
     }
 
-    // Reutiliza sp_verificar_disponibilidad (CU-05). Sin filas = disponible
+    // Reutiliza sp_verificar_disponibilidad
     private static function conflictos(string $tipo, int $id, string $ini, string $fin): array
     {
         $stmt = self::getConnection()->prepare('CALL sp_verificar_disponibilidad(:tipo, :id, :ini, :fin, NULL)');
@@ -73,12 +73,11 @@ class CotizacionModel extends connectionDB
     }
 
     // Valida existencia y disponibilidad de cada línea y define el descuento.
-    // Devuelve ['respuesta' => ...] si hay que cortar, o los datos listos para guardar.
     private static function preparar(array $d, int $rol): array
     {
         $ini  = $d['fecha_inicio'];
         $fin  = $d['fecha_fin'];
-        $dias = (new \DateTime($ini))->diff(new \DateTime($fin))->days + 1;   // RN-02: rango cerrado
+        $dias = (new \DateTime($ini))->diff(new \DateTime($fin))->days + 1;   
 
         $lineas = [];
         $problemas = [];
@@ -89,7 +88,7 @@ class CotizacionModel extends connectionDB
             if (!self::item($tipo, $id)) {
                 return ['respuesta' => responseHTTP::status400("No existe el $tipo con ID $id (o el kit está inactivo).")];
             }
-            // A1 (CU-06): equipo o kit no disponible
+        
             foreach (self::conflictos($tipo, $id, $ini, $fin) as $c) {
                 $periodo = $c['fecha_inicio'] ? " ({$c['fecha_inicio']} a {$c['fecha_fin']})" : '';
                 $problemas[] = "{$c['codigo']} {$c['nombre']}: {$c['motivo']} - {$c['detalle']}$periodo";
@@ -105,7 +104,7 @@ class CotizacionModel extends connectionDB
         // La temporada baja la define el servidor según el mes de inicio, no el usuario
         $automatico = self::descuentoAutomatico(count($lineas), Temporada::esBaja($ini));
         $descuento  = isset($d['descuento_pct']) ? (float) $d['descuento_pct'] : $automatico;
-        // RN-10: un descuento mayor al de la política requiere al Administrador
+        // un descuento mayor al de la política requiere al Administrador
         if ($descuento > $automatico && $rol !== 1) {
             return ['respuesta' => responseHTTP::status403(
                 'Un descuento mayor al que corresponde por política requiere al Administrador.'
@@ -115,10 +114,9 @@ class CotizacionModel extends connectionDB
         return ['lineas' => $lineas, 'dias' => $dias, 'descuento' => $descuento];
     }
 
-    // Debe llamarse dentro de una transacción abierta
+   
     private static function guardarVersion(\PDO $pdo, int $idCot, array $d, array $p): array
     {
-        // NUEVO costo_personal: el procedimiento ahora recibe también el costo del personal técnico
         $stmt = $pdo->prepare('CALL sp_cotizacion_nueva_version(:cot, :ini, :fin, :dto, :trans, :pers)');
         $stmt->execute([
             ':cot'   => $idCot,
@@ -357,7 +355,7 @@ class CotizacionModel extends connectionDB
                 return responseHTTP::status400('Las fechas de esa versión ya pasaron. Cree una nueva versión con fechas vigentes.');
             }
 
-            // Paso 2: verificar de nuevo la disponibilidad de cada línea (CU-05)
+            // Paso 2: verificar de nuevo la disponibilidad de cada línea 
             $lineas = self::lineasVersion((int) $ver['id_version']);
             if (!$lineas) {
                 return responseHTTP::status400('La versión no tiene líneas para convertir.');
@@ -369,7 +367,7 @@ class CotizacionModel extends connectionDB
                     $problemas[] = "{$c['codigo']} {$c['nombre']}: {$c['motivo']} - {$c['detalle']}$periodo";
                 }
             }
-            if ($problemas) {   // A2
+            if ($problemas) {   
                 return responseHTTP::status400(
                     'Un equipo ya no está disponible. Vuelva a cotizar con otras fechas o equipos. ' . implode('; ', $problemas)
                 );

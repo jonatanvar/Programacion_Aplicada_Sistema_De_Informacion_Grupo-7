@@ -48,18 +48,5 @@
 | 4 | Edwin | Operación y mantenimiento (CU-13 a CU-17) |
 | 5 | Margoth | Personal técnico e indicadores (CU-18 a CU-21) |
 
-*Nota:* se registró respaldo activo de Jonatan y Juan José en los módulos/ciclos.[cite: 4, 5, 8, 21]
-
 ---
 
-## 4. Reglas de Negocio y Pendientes de Cierre / Entrega E3
-
-* **Reglas de negocio relevantes**
-  * Disponibilidad considerando reservas, mantenimientos y eventos en el rango; equipos en mantenimiento no reservables; confirmación validando fecha y condiciones/anticipo; políticas de cancelación por tramos con instantánea en bitácora.
-  * Reglas identificadas: RN-03 (bloqueo de fechas por reservas confirmadas/en curso), RN-04 (anticipo 30 %), RN-05 (depósito 20 %), RN-06 (salida incompleta con autorización del Administrador), RN-07 (equipo dañado sigue en mantenimiento), RN-08 (retraso), RN-09 (tope de cargo por daño), RN-12 (penalización por cancelación) y RN-15 (JWT y bloqueo por intentos).
-* **Pendientes para el cierre y entrega E3**
-  * Cargar los scripts SQL en orden (`01_tablas.sql` → `02_procedimientos.sql` → `03_Datos_iniciales.sql` → `04_datos_prueba.sql`) y reejecutar `04_datos_prueba.sql` el día de la presentación por fechas relativas.
-  * Restaurar expiración del token JWT a 2 horas antes de la entrega.
-  * Preparar el instalador exigido por el docente (creación de BD solicitando usuario root y clave del profesor, sin credenciales fijas en código).
-  * Mantener `.env` y `vendor/` excluidos en `.gitignore` y actualizar `README.md`.
-  * Completar manual de usuario obligatorio, tablas de módulos y funcionalidades para E3, y alinear diagramas de clases y MER con el sistema programado.[cite: 2, 4, 8, 12, 17, 21, 23]

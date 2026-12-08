@@ -38,15 +38,3 @@ Este documento reúne el entorno, los resultados registrados y los pendientes de
   * Ejecución completa de módulos contra API y MySQL 8.0 reales.
   * Pruebas `400`/`401` sin token o con token inválido y las 15 pruebas de Thunder Client del Dashboard.
   * Escenarios completos de DEF-05, DEF-07, DEF-10 y DEF-17, además de validación de fotos en salida/devolución si aplica y cierre de la lista de verificación final.
-* **Campos estándar para cada evidencia**
-
-| Campo | Contenido |
-|---|---|
-| `ID` | Identificador de prueba (ej. `RES-XXX`) |
-| `Fecha` | Día y hora de ejecución |
-| `Endpoint` | Método HTTP y ruta |
-| `Datos enviados` | JSON de solicitud (sin credenciales, hashes, JWT ni datos personales) |
-| `Resultado esperado` | Código HTTP y comportamiento esperado |
-| `Resultado obtenido` | Código y respuesta real |
-| `Estado` | `Aprobada` / `Fallida` / `Pendiente` |
-| `Captura` | Imagen de Thunder Client o Workbench |[cite: 9, 10, 13]

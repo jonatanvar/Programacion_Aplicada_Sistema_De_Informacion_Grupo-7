@@ -65,3 +65,6 @@ Este documento consolida la arquitectura, módulos, procedimientos almacenados, 
 * **Recursos visuales y datos de referencia**
   * Imágenes por categoría (`sonido.jpg`, `iluminacion.jpg`, `camaras.jpg`, `pantallas.jpg`, `mobiliario.jpg`, `kits.jpg` + `generico.svg`).
   * Ejemplos de catálogo/inventario: parlante activo, mezcladora de 16 canales, micrófono inalámbrico, reflector LED, cabeza móvil en mantenimiento, cámara 4K, pantalla LED, tarima, kit de sonido básico y kit de conferencia.[cite: 5, 10, 11, 16, 18, 21]
+ 
+  * Los documentos mencionados (CONTEXTO_FRONTEND.md`, `PLANTILLA_MODULO.md`, `FRONTEND_NOTAS_BACKEND.md`, `GUIA_FRONTEND_COMPANEROS_v2.md`, `97_defectos_probables.md`)
+  Se desarrollaron unicamente para hacer pruebas y dar una guía en el desarrollo, no quise agregarlos para no llenar de contenido este .md de archivos.

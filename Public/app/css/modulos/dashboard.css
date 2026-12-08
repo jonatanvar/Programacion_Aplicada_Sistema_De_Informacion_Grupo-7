@@ -1,0 +1,52 @@
+/* css/modulos/dashboard.css — estilos propios del Dashboard (CU-21). */
+
+.av-dash-filtros { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.av-dash-filtros input[type=date] { width: 9.5rem; }
+
+.av-dash-card { border: 1px solid #e3e8f1; border-radius: .75rem; box-shadow: 0 1px 2px rgba(27, 42, 71, .05); }
+.av-dash-kpi-valor { font-size: 1.6rem; font-weight: 700; color: #1b2a47; line-height: 1.2; }
+.av-dash-kpi .bi-info-circle { cursor: help; }
+
+.av-dash-lienzo { position: relative; height: 260px; }
+.av-dash-leyenda { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: #495057; }
+.av-dash-leyenda span { display: inline-flex; align-items: center; }
+.av-dash-punto { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; }
+
+.av-dash-progreso { height: 10px; }
+.av-dash-icono-estado { font-size: .6rem; }
+.av-dash-mini { height: 5px; width: 90px; }
+.av-dash-orden { width: auto; }
+.av-dash-criterios { border: 1px solid #e3e8f1; border-radius: .75rem; padding: .75rem 1rem; background: #f8fafd; }
+.av-dash-criterios summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
+
+/* tipos de registro del calendario */
+.av-barra-evento, .av-insignia-evento { background: #0d6efd; color: #fff; }
+.av-barra-reserva, .av-insignia-reserva { background: #198754; color: #fff; }
+.av-barra-mant, .av-insignia-mant { background: #ffc107; color: #1b2a47; }
+.av-barra-otro, .av-insignia-otro { background: #6c757d; color: #fff; }
+
+/* calendario mensual */
+.av-dash-cal { border: 1px solid #e3e8f1; border-radius: .6rem; overflow: hidden; }
+.av-dash-cal-cab { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #f8fafd; border-bottom: 1px solid #e3e8f1; font-size: .75rem; font-weight: 600; color: #495057; text-align: center; }
+.av-dash-cal-cab > div { padding: .4rem 0; }
+.av-dash-semana { position: relative; height: 6.6rem; border-bottom: 1px solid #e3e8f1; }
+.av-dash-semana:last-child { border-bottom: 0; }
+.av-dash-dias { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.av-dash-dia { display: flex; align-items: flex-start; justify-content: flex-end; border: 0; border-right: 1px solid #eef1f6; background: transparent; text-align: right; padding: .2rem .4rem; font-size: .75rem; color: #495057; cursor: pointer; }
+.av-dash-dia:nth-child(7) { border-right: 0; }
+.av-dash-dia.vacio { background: #fafbfd; cursor: default; }
+.av-dash-dia:not(.vacio):hover, .av-dash-dia:focus-visible { background: #eef4ff; outline: 0; box-shadow: inset 0 0 0 2px #0d6efd; }
+.av-dash-dia.hoy .av-dash-dia-n { background: #0d6efd; color: #fff; border-radius: 50%; padding: .05rem .4rem; font-weight: 600; }
+.av-dash-barras { position: absolute; inset: 1.6rem 0 0 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: 1.2rem; gap: 2px 0; pointer-events: none; }
+.av-dash-barra { margin: 0 2px; padding: 0 .4rem; font-size: .7rem; line-height: 1.2rem; border-radius: .3rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.av-dash-barra.continua-izq { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.av-dash-barra.continua-der { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.av-dash-mas { font-size: .7rem; font-weight: 600; color: #495057; text-align: right; padding-right: .4rem; line-height: 1.2rem; }
+
+@media (max-width: 575.98px) {
+  .av-dash-filtros input[type=date] { width: auto; flex: 1 1 8rem; }
+  .av-dash-filtros, .av-dash-filtros > div { width: 100%; }
+  .av-dash-semana { height: 5.6rem; }
+  .av-dash-barra { font-size: .62rem; padding: 0 .2rem; }
+  .av-dash-lienzo { height: 220px; }
+}

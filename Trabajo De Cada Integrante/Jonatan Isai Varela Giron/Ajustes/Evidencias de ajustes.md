@@ -71,27 +71,3 @@ Este documento unifica las correcciones, cambios de configuración, validaciones
   * Se corrigió el desborde horizontal en celular en la página de Reservas (`grid-template-columns: minmax(0, 1fr)` y `min-width: 0`).
 * **Imágenes ilustrativas por categoría**
   * Dado que el backend no almacena fotos por equipo, se definieron imágenes por categoría en `assets/img/equipos/` con respaldo genérico (`generico.svg` / `fotos.js`).[cite: 11, 16, 18, 20]
-
----
-
-## 4. Defectos, Decisiones, Limitaciones y Pendientes
-
-| ID / Tema | Área | Hallazgo / Ajuste | Estado documental |
-|---|---|---|---|
-| **DEF-01** | Seguridad / JWT | Expiración del token en 1000 h era temporal para pruebas; volver a 2 h (`Reglas::TOKEN_HORAS`) | Pendiente de restaurar antes de entregar |
-| **DEF-02** | Temporada | `Temporada.php` (meses 1, 2, 8, 9, 10) contradice `Reglas.php` (meses 6–9); unificar en `Reglas::esTemporadaBaja` | Diagnosticado / ajuste en revisión |
-| **DEF-05** | Reservas | Rechazar confirmación de reservas con `fecha_inicio < CURDATE()` en `sp_reserva_confirmar` | Sintaxis confirmada; prueba funcional pendiente |
-| **DEF-07** | Contratos | Validar estado de reserva y serializar/controlar impresiones (`ORIGINAL` / `COPIA`) | Solución propuesta; pruebas pendientes |
-| **DEF-10** | Autenticación | Evitar enumeración de correos (`401` vs `403`) y bloqueo temporal sin agregar `bloqueado_hasta` en `usuario` | Pendiente; sin modificar la tabla |
-| **DEF-12** | Usuarios | Tipos y longitudes `VARCHAR(100)` en `UserModel.php` | Aplicado en el modelo revisado |
-| **DEF-17** | Políticas / reservas | Instantánea JSON en `bitacora.detalle` al confirmar y consulta en cancelación/cambio de fechas | Incorporado en procedimiento/controlador; pruebas pendientes |
-| **DEF-25** | Rutas / archivos | Renombrar archivos en minúsculas (`kit.php`, `catalogo.php`) y revisar consistencia de nombres | Diagnosticado / pendiente de verificar |
-| **Fórmulas E3** | Indicadores | Enunciado con `+` donde corresponde división (`÷`) | Aclarado para redacción |
-| **Guía compañeros** | Proceso frontend | Actualizada a v2: solo archivos nuevos, sin modificar ajenos y registro obligatorio de excepciones | Aplicado |
-
-* **Limitaciones conocidas aceptadas**
-  * `Pendiente` es un 5.º estado de reserva frente a los 4 mencionados en RN-03.
-  * Al volver a ejecutar `04_datos_prueba.sql` puede fallar una clave foránea en un caso puntual tras una devolución con daño en la reserva 12 al borrar la lista de verificación.
-  * El `total` de una reserva creada desde una cotización incluye descuento, transporte y personal, por lo que no coincide con la suma simple de sus líneas.
-  * Las pruebas de integración se ejecutaron primero en MariaDB y luego se confirmó la carga en MySQL 8.0.
-* **Decisiones de negocio abiertas registradas:** DEF-03, DEF-04, DEF-06, DEF-15, DEF-18, DEF-19, DEF-20 y DEF-24.[cite: 3, 6, 7, 8, 9, 14, 16, 17, 19, 20, 21]

@@ -1,11 +1,4 @@
-// modulos/catalogo.js — CU-22 Consultar catálogo por API (Módulo API y seguridad).
-// Visor de SOLO LECTURA del catálogo que consume el sitio web de la empresa. Roles: 1, 2, 3.
-//
-// Rutas (CatalogoController/Model):
-//   GET catalogo → {equipos:[{id_equipo,codigo,nombre,categoria,estado,tarifa_dia}], kits:[{id_kit,codigo,nombre,tarifa_dia}]}
-//   GET catalogo/equipo/{id} · GET catalogo/kit/{id} (con "equipos") → 404 si no existe (A3)
-//   GET catalogo/disponibilidad/{equipo|kit}/{id}/{AAAA-MM-DD}/{AAAA-MM-DD} → {disponible, conflictos:[{codigo,motivo,fecha_inicio,fecha_fin}]}
-//   401 token inválido/vencido (A1, lo maneja api.js) · 403 rol sin permiso (A2)
+// modulos/catalogo.js — CU-22 Consultar catálogo por API (Módulo API y seguridad).//
 
 import { api } from '../api.js';
 import { crear, insignia, abrirModal, mostrarAlerta, setCargando, normalizar, formatearMoneda } from '../ui.js';
@@ -126,44 +119,45 @@ export function montar(contenedor, sesion) {
     ]));
   }
 
- const tarjetaEquipo = (e) => {
-  const img = fotoPorNombre(e.categoria, e.codigo, '', 'av-foto-card');
-  img.style.cursor = 'pointer';
-  img.style.objectFit = 'contain'; 
-  img.style.maxHeight = '200px';
-  img.style.backgroundColor = '#f8f9fa';
-  img.addEventListener('click', () => verFotoGrande(img.src, e.nombre));
+  const tarjetaEquipo = (e) => {
+    const img = fotoPorNombre(e.categoria, e.codigo, '', 'av-foto-card', e.id_categoria);
+    img.style.cursor = 'pointer';
+    img.style.objectFit = 'contain';
+    img.style.maxHeight = '200px';
+    img.style.backgroundColor = '#f8f9fa';
+    img.addEventListener('click', () => verFotoGrande(img.currentSrc || img.src, e.nombre));
 
-  return tarjeta({
-    foto: img,
-    codigo: e.codigo,
-    badge: insigniaEstado(e.estado),
-    nombre: e.nombre,
-    detalle: `${e.categoria ?? '—'} · ${formatearMoneda(e.tarifa_dia)} / día`,
-    nota: e.estado === 'Mantenimiento' ? 'En mantenimiento: no se puede reservar ni sacar.' : null,
-    id: e.id_equipo, 
-    tipo: 'equipo',
-  });
-};
+    return tarjeta({
+      foto: img,
+      codigo: e.codigo,
+      badge: insigniaEstado(e.estado),
+      nombre: e.nombre,
+      detalle: `${e.categoria ?? '—'} · ${formatearMoneda(e.tarifa_dia)} / día`,
+      nota: e.estado === 'Mantenimiento' ? 'En mantenimiento: no se puede reservar ni sacar.' : null,
+      id: e.id_equipo,
+      tipo: 'equipo',
+    });
+  };
+
   const tarjetaKit = (k) => {
-  const img = fotoKit(k.codigo, '', 'av-foto-card'); // Aquí usamos fotoKit
-  img.style.cursor = 'pointer';
-  img.style.objectFit = 'contain';
-  img.style.maxHeight = '200px';
-  img.style.backgroundColor = '#f8f9fa';
-  
-  img.addEventListener('click', () => verFotoGrande(img.src, k.nombre));
+    const img = fotoKit(k.codigo, '', 'av-foto-card');
+    img.style.cursor = 'pointer';
+    img.style.objectFit = 'contain';
+    img.style.maxHeight = '200px';
+    img.style.backgroundColor = '#f8f9fa';
 
-  return tarjeta({
-    foto: img,
-    codigo: k.codigo,
-    badge: insigniaEstado('Disponible'), // O como lo tengas tú
-    nombre: k.nombre,
-    detalle: `Kit · ${formatearMoneda(k.tarifa_dia)} / día`,
-    id: k.id_kit, 
-    tipo: 'kit',
-  });
-};
+    img.addEventListener('click', () => verFotoGrande(img.currentSrc || img.src, k.nombre));
+
+    return tarjeta({
+      foto: img,
+      codigo: k.codigo,
+      badge: insigniaEstado('Disponible'),
+      nombre: k.nombre,
+      detalle: `Kit · ${formatearMoneda(k.tarifa_dia)} / día`,
+      id: k.id_kit,
+      tipo: 'kit',
+    });
+  };
 
   async function abrirKit(k) {
     const m = abrirModal(`Kit ${k.codigo}`, { tamano: 'modal-lg' });

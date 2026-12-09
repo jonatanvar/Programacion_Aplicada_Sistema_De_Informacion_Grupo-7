@@ -1,5 +1,4 @@
 // ui.js — piezas de interfaz reutilizables.
-// Regla de oro: los textos que vienen de la API se insertan SOLO con textContent
 // (nunca innerHTML) para evitar XSS.
 
 /** Crea un elemento: crear('div', {class:'x', 'data-id': 5}, 'texto' | [hijos]) */
@@ -8,6 +7,9 @@ export function crear(etiqueta, atributos = {}, hijos = []) {
   for (const [k, v] of Object.entries(atributos)) {
     if (v === false || v === null || v === undefined) continue;
     if (k === 'class') el.className = v;
+    else if (k.startsWith('on') && typeof v === 'function') {
+      el.addEventListener(k.slice(2).toLowerCase(), v); // onClick → "click"
+    }
     else el.setAttribute(k, v === true ? '' : String(v));
   }
   const lista = Array.isArray(hijos) ? hijos : [hijos];

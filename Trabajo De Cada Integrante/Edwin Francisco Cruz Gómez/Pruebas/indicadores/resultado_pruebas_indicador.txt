@@ -1,0 +1,46 @@
+[OK ] IND-  1 Admin consulta periodo A -> esperado 200, obtenido 200 | Consulta exitosa.
+[OK ] IND-1-dias_disponibles OPE-003 dias_disponibles = 209 -> esperado 200, obtenido 200 | obtenido 209.0
+[OK ] IND-1-dias_alquilados OPE-003 dias_alquilados = 11 -> esperado 200, obtenido 200 | obtenido 11.0
+[OK ] IND-1-ingreso_periodo OPE-003 ingreso_periodo = 750.0 -> esperado 200, obtenido 200 | obtenido 750.0
+[OK ] IND-1-ingreso_acumulado OPE-003 ingreso_acumulado = 950.0 -> esperado 200, obtenido 200 | obtenido 950.0
+[OK ] IND-1-gasto_mantenimiento OPE-003 gasto_mantenimiento = 150.0 -> esperado 200, obtenido 200 | obtenido 150.0
+[OK ] IND-1-utilizacion_pct OPE-003 utilizacion_pct = 5.26 -> esperado 200, obtenido 200 | obtenido 5.26
+[OK ] IND-1-retorno_inversion_pct OPE-003 retorno_inversion_pct = 47.5 -> esperado 200, obtenido 200 | obtenido 47.5
+[OK ] IND-1-costo_relativo_pct OPE-003 costo_relativo_pct = 20.0 -> esperado 200, obtenido 200 | obtenido 20.0
+[OK ] IND-  2 Equipo sin ingresos (SON-001): ingreso 0, costo relativo NULL, utilización 0 -> esperado 200, obtenido 200 | {"id_equipo": 1, "codigo": "SON-001", "nombre": "Parlante activo 15 pulgadas", "categoria": "Sonido", "estado": "Disponible", "costo_adquisicion": "4500.00", "dias_disponibles": "198", "dias_alquilados": "0", "ingreso_periodo": "0.00", "ingreso_acumulado": "0.00", "gasto_mantenimiento": "0.00", "utilizacion_pct": "0.00", "retorno_inversion_pct": "0.00", "costo_relativo_pct": null}
+[OK ] IND- 2b OPE-001: 6 días alquilados (R5 + R6) -> esperado 200, obtenido 200 | 6
+[OK ] IND-  3 OPE-002 adquirido el 1-jul: 31 días disponibles -> esperado 200, obtenido 200 | obtenido 31
+[OK ] IND-  4 OPE-001 sin mantenimiento ni reservas finalizadas propias: ingreso periodo = 600 (R5+R6) -> esperado 200, obtenido 200 | obtenido 600.00
+[OK ] IND-  5 Resumen: ingreso total y gasto coherentes con las filas -> esperado 200, obtenido 200 | {"gasto_mantenimiento": "150.00", "costo_relativo_pct": "11.11", "ingreso_periodo": "1350.00", "dias_alquilados": 17, "dias_disponibles": 3450, "utilizacion_pct": "0.49", "retorno_inversion_pct": "1.15", "equipos_con_ingreso": 2}
+[OK ] IND-  6 Incidentes: 3 reservas devueltas, 1 con incidente, tasa 33.33 -> esperado 200, obtenido 200 | {"reservas_devueltas": 3, "reservas_con_incidente": 1, "incidentes_dano": 1, "incidentes_faltante": 0, "incidentes_retraso": 1, "tasa_incidentes_pct": "33.33"}
+[OK ] IND-  7 Retraso no cuenta como incidente (daño 1, retraso 1) -> esperado 200, obtenido 200 | {"reservas_devueltas": 3, "reservas_con_incidente": 1, "incidentes_dano": 1, "incidentes_faltante": 0, "incidentes_retraso": 1, "tasa_incidentes_pct": "33.33"}
+[OK ] IND-  8 Periodo B: días alquilados 2, ingreso 200, utilización 6.45, ROI sigue 47.5, costo relativo 0 -> esperado 200, obtenido 200 | {"id_equipo": 12, "codigo": "OPE-003", "nombre": "Reflector LED 100W (prueba operacion)", "categoria": "Iluminacion", "estado": "Disponible", "costo_adquisicion": "2000.00", "dias_disponibles": "31", "dias_alquilados": "2", "ingreso_periodo": "200.00", "ingreso_acumulado": "950.00", "gasto_mantenimiento": "0.00", "utilizacion_pct": "6.45", "retorno_inversion_pct": "47.50", "costo_relativo_pct": "0.00"}
+[OK ] IND-  9 Periodo B: sin devoluciones -> tasa NULL -> esperado 200, obtenido 200 | Consulta exitosa.
+[OK ] IND- 10 Periodo futuro: sin días ni ingresos (utilización NULL) -> esperado 200, obtenido 200 | Consulta exitosa.
+[OK ] IND- 11 Bodega consulta operacion -> esperado 200, obtenido 200 | Consulta exitosa.
+[OK ] IND- 12 Bodega no ve ingresos, utilización ni ROI (ni por equipo ni en resumen) -> esperado 200, obtenido 200 | Consulta exitosa.
+[OK ] IND- 13 Bodega sí ve costo relativo y gasto de mantenimiento -> esperado 200, obtenido 200 | Consulta exitosa.
+[OK ] IND-14-ventas ventas -> 403 en operacion -> esperado 403, obtenido 403 | No tiene permisos para esta acción.
+[OK ] IND-15-ventas ventas -> 403 en bodega -> esperado 403, obtenido 403 | No tiene permisos para esta acción.
+[OK ] IND-14-tecnico tecnico -> 403 en operacion -> esperado 403, obtenido 403 | No tiene permisos para esta acción.
+[OK ] IND-15-tecnico tecnico -> 403 en bodega -> esperado 403, obtenido 403 | No tiene permisos para esta acción.
+[OK ] IND- 16 Sin token -> 400 (comportamiento del proyecto) -> esperado 400, obtenido 400 | El token de acceso es requerido.
+[OK ] IND- 17 Token inválido rechazado -> esperado 401, obtenido 401 | Token inválido o ha expirado.
+[OK ] IND- 20 Estado de bodega (Admin) coincide con conteos directos en la BD -> esperado 200, obtenido 200 | Consulta exitosa.
+[OK ] IND- 21 Bodega consulta estado de bodega -> esperado 200, obtenido 200 | Consulta exitosa.
+[OK ] IND-F-texto Fecha inválida (texto) -> esperado 400, obtenido 400 | Indique las fechas desde y hasta con formato AAAA-MM-DD (entre 2000 y 2100).
+[OK ] IND-F-sin ceros Fecha inválida (sin ceros) -> esperado 400, obtenido 400 | Indique las fechas desde y hasta con formato AAAA-MM-DD (entre 2000 y 2100).
+[OK ] IND-F-día 30 de febrero Fecha inválida (día 30 de febrero) -> esperado 400, obtenido 400 | Indique las fechas desde y hasta con formato AAAA-MM-DD (entre 2000 y 2100).
+[OK ] IND-F-mes 13 Fecha inválida (mes 13) -> esperado 400, obtenido 400 | Indique las fechas desde y hasta con formato AAAA-MM-DD (entre 2000 y 2100).
+[OK ] IND-F-desde > hasta Fecha inválida (desde > hasta) -> esperado 400, obtenido 400 | La fecha desde no puede ser posterior a la fecha hasta.
+[OK ] IND-F-año 1999 Fecha inválida (año 1999) -> esperado 400, obtenido 400 | Indique las fechas desde y hasta con formato AAAA-MM-DD (entre 2000 y 2100).
+[OK ] IND-F-año 9999 Fecha inválida (año 9999) -> esperado 400, obtenido 400 | Indique las fechas desde y hasta con formato AAAA-MM-DD (entre 2000 y 2100).
+[OK ] IND-F-rango > 5 años Fecha inválida (rango > 5 años) -> esperado 400, obtenido 400 | El rango no puede superar 5 años.
+[OK ] IND-F-SQL Fecha inválida (SQL) -> esperado 400, obtenido 400 | Indique las fechas desde y hasta con formato AAAA-MM-DD (entre 2000 y 2100).
+[OK ] IND-F-falta hasta Fecha inválida (falta hasta) -> esperado 404, obtenido 404 | Recurso no encontrado
+[OK ] IND-F-formato europeo Fecha inválida (formato europeo) -> esperado 400, obtenido 400 | Indique las fechas desde y hasta con formato AAAA-MM-DD (entre 2000 y 2100).
+[OK ] IND- 31 Mismo día (desde = hasta) se acepta -> esperado 200, obtenido 200 | Consulta exitosa.
+[OK ] IND- 32 POST no existe (404) -> esperado 404, obtenido 404 | Recurso no encontrado
+[OK ] IND- 33 Ruta inexistente -> esperado 404, obtenido 404 | Recurso no encontrado
+
+==== 44/44 pruebas OK ====

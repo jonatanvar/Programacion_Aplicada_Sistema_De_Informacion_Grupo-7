@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Config\Reglas;
 use App\Config\responseHTTP;
 use App\Config\Security;
 use App\DB\connectionDB;
@@ -119,21 +120,28 @@ class UserModel extends connectionDB
     }
 
     // Registra directamente el bloqueo en bitácora.
-    private static function registrarBloqueo(int $idUsuario): void
+        private static function registrarBloqueo(int $idUsuario): void
     {
-        $con = self::getConnection();
+        try {
+            $con = self::getConnection();
 
-        $stmt = $con->prepare(
-            "INSERT INTO bitacora
-                (id_usuario, accion, modulo, detalle)
-             VALUES
-                (:id, 'Bloqueo temporal de acceso',
-                 'Autenticacion',
-                 'Bloqueo de 15 minutos por alcanzar cinco intentos fallidos')"
-        );
+            $stmt = $con->prepare(
+                "INSERT INTO bitacora
+                    (id_usuario, accion, modulo, detalle)
+                 VALUES
+                    (:id, 'Bloqueo temporal de acceso',
+                     'Autenticacion',
+                     'Bloqueo de 15 minutos por alcanzar cinco intentos fallidos')"
+            );
 
-        $stmt->execute([':id' => $idUsuario]);
-        $stmt->closeCursor();
+            $stmt->execute([':id' => $idUsuario]);
+            $stmt->closeCursor();
+            
+        } catch (\PDOException $e) {
+            // Si falla la BD (por bloqueo o timeout), atrapamos el error
+            // para que el servidor NO se caiga y el frontend reciba el 403.
+            error_log("Error al registrar bloqueo de usuario: " . $e->getMessage());
+        }
     }
 
     final public static function post()
@@ -200,7 +208,7 @@ class UserModel extends connectionDB
     }
 
     // DEF-10: autenticación con bloqueo temporal y respuesta uniforme.
-    final public static function login(string $correo, string $clave)
+        final public static function login(string $correo, string $clave)
     {
         $con = null;
 
@@ -210,18 +218,11 @@ class UserModel extends connectionDB
             $con = self::getConnection();
             $con->beginTransaction();
 
-            // Bloquea la fila del usuario para serializar
-            // los intentos de inicio de sesión concurrentes.
+            // Bloquea la fila del usuario
             $stmt = $con->prepare(
                 "SELECT
-                    u.id_usuario,
-                    u.id_rol,
-                    r.nombre AS rol,
-                    u.nombre,
-                    u.correo,
-                    u.contrasena_hash,
-                    u.activo,
-                    u.intentos_fallidos
+                    u.id_usuario, u.id_rol, r.nombre AS rol, u.nombre, u.correo,
+                    u.contrasena_hash, u.activo, u.intentos_fallidos
                  FROM usuario u
                  JOIN rol r ON r.id_rol = u.id_rol
                  WHERE u.correo = :correo
@@ -230,69 +231,46 @@ class UserModel extends connectionDB
             );
 
             $stmt->execute([':correo' => $correo]);
-
             $usuario = $stmt->fetch(\PDO::FETCH_ASSOC);
             $stmt->closeCursor();
 
-            // Correo inexistente: realizar una verificación ficticia.
             if (!$usuario) {
                 password_verify($clave, self::obtenerHashFicticio());
-
                 $con->rollBack();
-
                 return self::accesoDenegado();
             }
 
             $idUsuario = (int) $usuario['id_usuario'];
 
-            // Se verifica la contraseña incluso si la cuenta está bloqueada,
-            // para reducir diferencias de tiempo de respuesta.
             $claveCorrecta = Security::validatePassword(
                 $clave,
                 $usuario['contrasena_hash']
             );
 
-            // Las cuentas inactivas tampoco pueden autenticarse.
             if ((int) $usuario['activo'] !== 1) {
                 $con->rollBack();
-
                 return self::accesoDenegado();
             }
 
-            // Consultar el último bloqueo registrado.
             $bloqueo = self::obtenerBloqueo($idUsuario);
 
             if ($bloqueo && (int) $bloqueo['vigente'] === 1) {
-                // No se extiende el bloqueo por nuevos intentos.
                 $con->rollBack();
-
                 return self::accesoDenegado();
             }
 
-            // Si el bloqueo expiró, reiniciar el contador.
-            // También recupera cuentas antiguas que quedaron
-            // con cinco intentos antes de implementar DEF-10.
-            if (
-                (int) $usuario['intentos_fallidos'] >= self::INTENTOS_MAXIMOS
-            ) {
+            if ((int) $usuario['intentos_fallidos'] >= self::INTENTOS_MAXIMOS) {
                 $reset = $con->prepare(
-                    'UPDATE usuario
-                     SET intentos_fallidos = 0
-                     WHERE id_usuario = :id'
+                    'UPDATE usuario SET intentos_fallidos = 0 WHERE id_usuario = :id'
                 );
-
                 $reset->execute([':id' => $idUsuario]);
                 $reset->closeCursor();
-
                 $usuario['intentos_fallidos'] = 0;
             }
 
             // Contraseña correcta.
             if ($claveCorrecta) {
-                $stmt = $con->prepare(
-                    'CALL sp_usuario_registrar_acceso(:id)'
-                );
-
+                $stmt = $con->prepare('CALL sp_usuario_registrar_acceso(:id)');
                 $stmt->execute([':id' => $idUsuario]);
                 $stmt->closeCursor();
 
@@ -316,33 +294,25 @@ class UserModel extends connectionDB
                 );
             }
 
-            // Contraseña incorrecta: incrementar el contador
-            // mediante el procedimiento almacenado existente.
-            $stmt = $con->prepare(
-                'CALL sp_usuario_intento_fallido(:id)'
-            );
-
+            // Contraseña incorrecta
+            $stmt = $con->prepare('CALL sp_usuario_intento_fallido(:id)');
             $stmt->execute([':id' => $idUsuario]);
             $stmt->closeCursor();
 
-            // Consultar el contador actualizado.
-            $stmt = $con->prepare(
-                'SELECT intentos_fallidos
-                 FROM usuario
-                 WHERE id_usuario = :id'
-            );
-
+            $stmt = $con->prepare('SELECT intentos_fallidos FROM usuario WHERE id_usuario = :id');
             $stmt->execute([':id' => $idUsuario]);
-
             $intentos = (int) $stmt->fetchColumn();
             $stmt->closeCursor();
 
-            // Al quinto fallo, registrar el bloqueo de 15 minutos.
-            if ($intentos >= self::INTENTOS_MAXIMOS) {
-                self::registrarBloqueo($idUsuario);
-            }
-
+            // 🔥 EL FIX ESTÁ AQUÍ 🔥
+            // Hacemos el COMMIT PRIMERO para liberar el bloqueo del usuario
             $con->commit();
+
+            // Ahora que la base de datos está libre, registramos en la bitácora
+            if ($intentos >= Reglas::INTENTOS_MAXIMOS) {
+                self::registrarBloqueo($idUsuario);
+                return responseHTTP::status403('Cuenta bloqueada por seguridad.');
+            }
 
             return self::accesoDenegado();
 
@@ -352,7 +322,6 @@ class UserModel extends connectionDB
             }
 
             error_log('UserModel::login -> ' . $e->getMessage());
-
             die(json_encode(responseHTTP::status500()));
         }
     }

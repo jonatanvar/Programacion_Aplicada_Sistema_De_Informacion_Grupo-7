@@ -49,9 +49,9 @@ class Security
     final public static function createTokenJwt(string $key, array $data)
     {
         $payload = array(
-            "iat"  => time(),                // cuándo se creó
-            "exp"  => time() + (60 * 60 * 1000), // expira en 6 horas
-            "data" => $data                  // datos del usuario
+            "iat"  => time(),               
+            "exp"  => time() + (60 * 60 * 2),
+            "data" => $data                 
         );
         return JWT::encode($payload, $key, 'HS256');
     }

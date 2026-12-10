@@ -84,7 +84,6 @@ class UserModel extends connectionDB
         return self::$hashFicticio;
     }
 
-    // Respuesta uniforme para cualquier fallo de autenticación.
     private static function accesoDenegado()
     {
         return responseHTTP::status401(
@@ -92,7 +91,6 @@ class UserModel extends connectionDB
         );
     }
 
-    // Consulta el último bloqueo registrado para el usuario.
     private static function obtenerBloqueo(int $idUsuario): ?array
     {
         $con = self::getConnection();
@@ -138,8 +136,6 @@ class UserModel extends connectionDB
             $stmt->closeCursor();
             
         } catch (\PDOException $e) {
-            // Si falla la BD (por bloqueo o timeout), atrapamos el error
-            // para que el servidor NO se caiga y el frontend reciba el 403.
             error_log("Error al registrar bloqueo de usuario: " . $e->getMessage());
         }
     }
@@ -304,8 +300,6 @@ class UserModel extends connectionDB
             $intentos = (int) $stmt->fetchColumn();
             $stmt->closeCursor();
 
-            // 🔥 EL FIX ESTÁ AQUÍ 🔥
-            // Hacemos el COMMIT PRIMERO para liberar el bloqueo del usuario
             $con->commit();
 
             // Ahora que la base de datos está libre, registramos en la bitácora

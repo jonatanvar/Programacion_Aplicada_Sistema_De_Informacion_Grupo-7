@@ -5,10 +5,7 @@ use App\Config\responseHTTP;
 use App\DB\connectionDB;
 
 /**
- * CU-16 · Programar mantenimiento preventivo y CU-17 · Registrar mantenimiento correctivo.
- * Cada cambio de estado (iniciar, finalizar, dar de baja) es un procedimiento
- * transaccional que también cambia el estado del equipo (RN-01 y RN-07).
- */
+ * CU-16 · Programar mantenimiento preventivo y CU-17 · Registrar mantenimiento correctivo. */
 class MantenimientoModel extends connectionDB
 {
     /* ---------- Auxiliares ---------- */
@@ -28,7 +25,6 @@ class MantenimientoModel extends connectionDB
     }
 
     // Llama a un procedimiento con parámetros OUT usando UNA sola conexión
-    // (las variables @x viven en la conexión, por eso no se llama getConnection() dos veces)
     private static function ejecutarOut(string $sql, array $params, array $outs): array
     {
         $con  = self::getConnection();
@@ -148,12 +144,6 @@ class MantenimientoModel extends connectionDB
     }
 
     /* ---------- CU-16 y CU-17: registrar ---------- */
-    /**
-     * $d (ya validado por el controlador):
-     *   tipo, id_equipo, id_proveedor|null
-     *   Preventivo: criterio, dias_uso_limite|null, fecha_inicio, fecha_fin, observaciones|null
-     *   Correctivo: falla, fecha_inicio
-     */
     final public static function post(array $d, int $rol, int $idUsuario)
     {
         try {
@@ -195,7 +185,7 @@ class MantenimientoModel extends connectionDB
     }
 
     /* ---------- Actualizar datos ---------- */
-    // $d trae solo los campos enviados; los que no vienen se mantienen
+   
     final public static function put(int $id, array $d, int $rol, int $idUsuario)
     {
         try {
@@ -225,7 +215,6 @@ class MantenimientoModel extends connectionDB
     }
 
     /* ---------- Cambios de estado ---------- */
-    // Inicia un preventivo programado: el equipo pasa a Mantenimiento
     final public static function iniciar(int $id, int $idUsuario)
     {
         try {

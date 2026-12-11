@@ -302,7 +302,6 @@ class UserModel extends connectionDB
 
             $con->commit();
 
-            // Ahora que la base de datos está libre, registramos en la bitácora
             if ($intentos >= Reglas::INTENTOS_MAXIMOS) {
                 self::registrarBloqueo($idUsuario);
                 return responseHTTP::status403('Cuenta bloqueada por seguridad.');

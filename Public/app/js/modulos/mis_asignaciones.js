@@ -1,14 +1,6 @@
 // modulos/mis_asignaciones.js — CU-20 Consultar mis asignaciones y pagos (solo rol Técnico).
 // Muestra al técnico sus eventos asignados, el pago de cada uno y el total confirmado y pendiente.
 // Puede confirmar o rechazar sus asignaciones Pendientes.
-//
-// Contrato de la API (MisAsignacionesController / MisAsignacionesModel):
-//   GET   mis_asignaciones            → lista: id_asignacion, evento, tipo, lugar, fecha_inicio, fecha_fin, estado, pago_calculado
-//   GET   mis_asignaciones/pagos      → { total_confirmado, total_pendiente, detalle[] } (las Rechazadas no suman)
-//   PATCH mis_asignaciones/confirmar/{id}
-//   PATCH mis_asignaciones/rechazar/{id}
-//   Un 400 "Su cuenta no está enlazada a ningún técnico." aparece si el usuario no tiene ficha de técnico.
-
 import { api } from '../api.js';
 import {
   crear, insignia, confirmar, toast, mostrarAlerta, formatearMoneda, setCargando,

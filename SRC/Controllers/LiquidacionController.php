@@ -7,18 +7,6 @@ use App\Models\LiquidacionModel;
 
 /**
  * CU-15 · Liquidar cargos y depósito
- * Permisos (matriz "Depósitos y cargos"): Administrador crea, lee y edita;
- * Bodega crea y lee; Ventas solo lee; Técnico no tiene acceso.
- *
- *   POST  liquidacion                      liquidar una reserva           (Admin, Bodega)
- *   POST  liquidacion/cargo                registrar cargo por daño/faltante (Admin, Bodega)
- *   PATCH liquidacion/cargo/{id_cargo}     ajustar un cargo (A3)          (solo Admin)
- *   POST  liquidacion/{id_reserva}/pago    registrar devolución o cobro del saldo (Admin, Bodega)
- *   GET   liquidacion                      listar                         (Admin, Ventas, Bodega)
- *   GET   liquidacion/{id_liquidacion}     comprobante                    (Admin, Ventas, Bodega)
- *   GET   liquidacion/reserva/{id_reserva} saldo proyectado, incidentes y cargos (Admin, Ventas, Bodega)
- *
- * Una liquidación no se modifica ni se borra (es un registro contable): no hay PUT ni DELETE.
  */
 class LiquidacionController
 {
@@ -108,7 +96,7 @@ class LiquidacionController
         }
     }
 
-    // POST liquidacion/cargo   body: {"id_reserva": 5, "id_incidente": 3, "concepto": "...", "monto": 1500}
+    // POST liquidacion/cargo   
     final public function postCargo(string $endpoint)
     {
         if ($this->method === 'post' && $endpoint === $this->route) {
@@ -147,7 +135,7 @@ class LiquidacionController
         }
     }
 
-    // PATCH liquidacion/cargo/{id_cargo}   (solo Administrador)   body: {"monto": 900, "motivo": "..."}
+    // PATCH liquidacion/cargo/{id_cargo}   (solo Administrador)   
     final public function patchCargo(string $endpoint)
     {
         if ($this->method === 'patch' && $endpoint === $this->route) {
@@ -184,7 +172,7 @@ class LiquidacionController
         }
     }
 
-    // POST liquidacion/{id_reserva}/pago   body: {"forma_pago": "Efectivo"}
+    // POST liquidacion/{id_reserva}/pago  
     final public function postPago(string $endpoint)
     {
         if ($this->method === 'post' && $endpoint === $this->route) {

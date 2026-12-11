@@ -8,26 +8,6 @@ use App\Models\MantenimientoModel;
 /**
  * CU-16 · Programar mantenimiento preventivo
  * CU-17 · Registrar mantenimiento correctivo
- *
- * Permisos (matriz "Mantenimiento"): Administrador crea, lee y edita; Bodega crea y lee;
- * Ventas y Técnico no tienen acceso.
- * Reglas de los CU sobre la matriz:
- *   - El preventivo (CU-16) es del Administrador: Bodega recibe 403.
- *   - El correctivo (CU-17) lo registra y lo termina Bodega (también el Administrador).
- *   - Dar de baja un equipo (CU-17 A1) e iniciar o cancelar un preventivo: solo Administrador.
- *   - Si el costo supera el límite del equipo (su costo de adquisición), finaliza el Administrador.
- *
- *   POST   mantenimiento                       programar preventivo / registrar correctivo
- *   GET    mantenimiento                       listar
- *   GET    mantenimiento/{id}                  consultar uno
- *   GET    mantenimiento/equipo/{id_equipo}    historial y costo acumulado del equipo
- *   PUT    mantenimiento/{id}                  actualizar datos (mientras esté Programado o En proceso)
- *   PATCH  mantenimiento/iniciar/{id}          iniciar un preventivo (el equipo pasa a Mantenimiento)
- *   PATCH  mantenimiento/finalizar/{id}        registrar costo y fecha de salida (el equipo vuelve a Disponible)
- *   PATCH  mantenimiento/baja/{id}             reparación no viable: dar de baja el equipo
- *   DELETE mantenimiento/{id}                  baja lógica: cancelar un preventivo que no ha empezado
- *   GET    mantenimiento/proveedor             listar proveedores
- *   POST   mantenimiento/proveedor             registrar proveedor
  */
 class MantenimientoController
 {
@@ -365,7 +345,7 @@ class MantenimientoController
         }
     }
 
-    // PATCH mantenimiento/finalizar/{id}   body: {"costo": 350.00, "fecha_fin": "2026-11-28", "id_proveedor": 1}
+    // PATCH mantenimiento/finalizar/{id} 
     final public function patchFinalizar(string $endpoint)
     {
         if ($this->method === 'patch' && $endpoint === $this->route) {
@@ -399,7 +379,7 @@ class MantenimientoController
         }
     }
 
-    // PATCH mantenimiento/baja/{id}   (solo Administrador)   body: {"motivo": "..."}
+    // PATCH mantenimiento/baja/{id}   (solo Administrador)   
     final public function patchBaja(string $endpoint)
     {
         if ($this->method === 'patch' && $endpoint === $this->route) {
@@ -416,7 +396,7 @@ class MantenimientoController
         }
     }
 
-    // DELETE mantenimiento/{id}   (baja lógica: cancela, nunca borra la fila; solo Administrador)
+    // DELETE mantenimiento/{id}   
     final public function delete(string $endpoint)
     {
         if ($this->method === 'delete' && $endpoint === $this->route) {

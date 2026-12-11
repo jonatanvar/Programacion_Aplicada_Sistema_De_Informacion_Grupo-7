@@ -6,8 +6,6 @@ use App\DB\connectionDB;
 
 /**
  * Dashboard · Indicadores de operación. Solo lectura.
- * Los cálculos están en los procedimientos sp_indicador_* (script 32); aquí se arman los
- * totales y se quitan los datos de dinero a quien no es Administrador.
  */
 class IndicadorModel extends connectionDB
 {

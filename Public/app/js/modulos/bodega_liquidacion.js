@@ -1,13 +1,3 @@
-// modulos/bodega_liquidacion.js — CU-15 Liquidar depósito y cargos (pestaña "Liquidación" de Bodega).
-//
-// Contrato (LiquidacionController):
-//   GET liquidacion/reserva/{id}  → resumen antes de liquidar (cargos, incidentes, saldo_proyectado, puede_liquidar)
-//   POST liquidacion/cargo        → { id_reserva, id_incidente, concepto (≤100), monto (>0, 2 decimales) }
-//   PATCH liquidacion/cargo/{id}  → solo Administrador: { monto (≥0), motivo (≤200) }
-//   POST liquidacion              → { id_reserva }  (Admin/Bodega)
-//   POST liquidacion/{id_reserva}/pago → { forma_pago }  (devuelve el saldo o cobra lo pendiente)
-//   GET liquidacion / GET liquidacion/{id_liquidacion} → historial y detalle con pagos
-// Ventas puede consultar la API, pero este módulo es de Bodega y Administrador.
 
 import { api } from '../api.js';
 import { abrirFormulario } from '../crud.js';

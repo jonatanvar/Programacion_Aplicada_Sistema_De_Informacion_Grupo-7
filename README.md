@@ -11,7 +11,7 @@
 [![Frontend](https://img.shields.io/badge/Frontend-SPA_ES_Modules_%2B_Bootstrap_5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](#)
 
 > ** Nota importante de visualización:**  
-> Para apreciar correctamente las tablas, los diagramas de flujo, los árboles de directorios y el formato visual de esta documentación, **se recomienda encarecidamente leer este `readme_.md` directamente desde el repositorio oficial en GitHub** o abrirlo en **Obsidian** (modo vista previa / lectura). Evite abrirlo en editores de texto plano como el Bloc de notas, ya que no renderizan Markdown.  
+> Para apreciar correctamente las tablas, los diagramas de flujo, los árboles de directorios y el formato visual de esta documentación, **se recomienda encarecidamente leer este `README.md` directamente desde el repositorio oficial en GitHub** o abrirlo en **Obsidian** (modo vista previa / lectura). Evite abrirlo en editores de texto plano como el Bloc de notas, ya que no renderizan Markdown.  
 > 🔗 **Repositorio oficial en GitHub:** [https://github.com/jonatanvar/Programacion_Aplicada_Sistema_De_Informacion_Grupo-7](https://github.com/jonatanvar/Programacion_Aplicada_Sistema_De_Informacion_Grupo-7)
 
 </div>

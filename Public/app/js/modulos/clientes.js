@@ -1,13 +1,5 @@
 // modulos/clientes.js — CU-04 Gestionar clientes y su historial (Módulo Clientes).
 // Crear / editar: Ventas (2) y Administrador (1). Bodega (3) solo consulta.
-//
-// Contrato (ClienteController/ClienteModel):
-//   GET cliente → [{id_cliente, nombre, tipo, identificacion, telefono, correo, direccion, calificacion, saldo, alerta}]
-//   GET cliente/{id} → mismo objeto + "historial" (arreglo; sus campos NO están confirmados)
-//   POST cliente · PUT cliente/{id}: nombre*, tipo* (Persona|Empresa), identificacion, telefono, correo, direccion, calificacion (1-5)
-//   Regla: al menos teléfono o correo. El saldo nunca se envía (solo lectura).
-//   A1 duplicado → 400 "Cliente duplicado: … (ID n) ya tiene …"
-//   A2 saldo pendiente → "alerta" (aquí se muestra; en Cotizaciones se reutiliza `insigniaSaldo`).
 
 import { crear, insignia, abrirModal, mostrarAlerta, formatearMoneda } from '../ui.js';
 import { api } from '../api.js';

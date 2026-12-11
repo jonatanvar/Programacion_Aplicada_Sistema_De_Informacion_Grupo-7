@@ -6,8 +6,6 @@ use App\DB\connectionDB;
 
 /**
  * CU-13 · Registrar salida de equipos.
- * El cambio de estado y el responsable los guarda sp_registrar_salida (script 02),
- * que es transaccional. Este modelo valida las reglas del CU antes de llamarlo.
  */
 class SalidaModel extends connectionDB
 {
@@ -28,7 +26,6 @@ class SalidaModel extends connectionDB
     }
 
     // Llama a un procedimiento con parámetros OUT usando UNA sola conexión
-    // (las variables @x viven en la conexión, por eso no se llama getConnection() dos veces)
     private static function ejecutarOut(string $sql, array $params, array $outs): array
     {
         $con  = self::getConnection();
@@ -112,9 +109,6 @@ class SalidaModel extends connectionDB
     }
 
     /* ---------- Registro de la salida ---------- */
-    /**
-     * $d: id_reserva, id_equipo|codigo, condicion, accesorios, observaciones, fotos[]
-     */
     final public static function post(array $d, int $idUsuario)
     {
         try {

@@ -7,11 +7,6 @@ use App\Models\DevolucionModel;
 
 /**
  * CU-14 · Registrar devolución de equipos
- * Permisos (matriz "Salida y devolución"): Bodega crea y lee; Administrador solo lee;
- * Ventas y Técnico no tienen acceso.
- *
- * Las listas de verificación son un historial: no se modifican ni se borran,
- * por eso no hay PUT ni DELETE (esas rutas responden 404).
  */
 class DevolucionController
 {

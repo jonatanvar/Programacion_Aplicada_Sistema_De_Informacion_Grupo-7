@@ -33,11 +33,7 @@ class PoliticaModel extends connectionDB
         }
     }
 
-    /* ---------- Actualización (CU-12) ----------
-       Reemplaza TODOS los tramos vigentes por los nuevos. Los anteriores
-       quedan inactivos (historial) y el cambio se registra en bitácora
-       como fotografía histórica en JSON.
-       Todo en una transacción: o se guarda completo o no se guarda nada. */
+    /* ---------- Actualización (CU-12) ---------- */
     final public static function reemplazar(array $tramos, int $idUsuario)
     {
         $pdo = null;

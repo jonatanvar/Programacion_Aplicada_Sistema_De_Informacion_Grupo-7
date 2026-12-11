@@ -112,11 +112,6 @@ class TecnicoController
         }
     }
 
-    /**
-     * Administrador (1) → null (ve todo).
-     * Técnico (4)       → su id_usuario (el modelo solo le muestra lo propio).
-     * Ventas/Bodega     → 403.
-     */
     private function idUsuarioDelFiltro(): ?int
     {
         $payload = Security::getDataJwt();
@@ -151,9 +146,7 @@ class TecnicoController
     }
 
     /**
-     * Valida y normaliza el cuerpo. Devuelve los datos con los tipos que el modelo espera:
-     * id_usuario (int|null), id_especialidad (int), nombre (string), telefono (string|null),
-     * tarifa_dia (string numérico) y, al editar, activo (int 0|1).
+     * Valida y normaliza el cuerpo. Devuelve los datos con los tipos que el modelo espera.
      */
     private function validarDatosTecnico($d, bool $esEdicion): array
     {

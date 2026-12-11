@@ -6,9 +6,6 @@ use App\DB\connectionDB;
 
 /**
  * CU-14 · Registrar devolución de equipos.
- * La devolución (lista, incidentes, cargo por retraso, estado del equipo y mantenimiento
- * correctivo si hay daño) la guarda sp_registrar_devolucion (script 02), que es
- * transaccional. Este modelo valida las reglas del CU antes de llamarlo.
  */
 class DevolucionModel extends connectionDB
 {
@@ -29,7 +26,6 @@ class DevolucionModel extends connectionDB
     }
 
     // Llama a un procedimiento con parámetros OUT usando UNA sola conexión
-    // (las variables @x viven en la conexión, por eso no se llama getConnection() dos veces)
     private static function ejecutarOut(string $sql, array $params, array $outs): array
     {
         $con  = self::getConnection();
@@ -110,10 +106,6 @@ class DevolucionModel extends connectionDB
     }
 
     /* ---------- Registro de la devolución ---------- */
-    /**
-     * $d: id_reserva, id_equipo|codigo, condicion, accesorios, observaciones,
-     *     hay_dano (0/1), hay_faltante (0/1), descripcion, fotos[]
-     */
     final public static function post(array $d, int $idUsuario)
     {
         try {

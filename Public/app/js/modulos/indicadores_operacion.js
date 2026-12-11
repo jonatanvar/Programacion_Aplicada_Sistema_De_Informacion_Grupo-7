@@ -1,17 +1,6 @@
 // modulos/indicadores_operacion.js — Indicadores de operación (Dashboard) · Edwin Cruz
 // Muestra: estado de la bodega, costo de mantenimiento relativo, tasa de incidentes y, solo para el
 // Administrador, utilización, ingreso por equipo y retorno de inversión.
-//
-// Se puede usar de dos maneras:
-//   1) Dentro del Dashboard:   import { montarIndicadoresOperacion } from './indicadores_operacion.js';
-//                              montarIndicadoresOperacion(contenedor, sesion, { desde, hasta });
-//   2) Como pantalla propia:   export montar(contenedor, sesion)  (línea de menú en docs/NOTAS_BACKEND_indicadores_operacion.md)
-//
-// API (IndicadorController, solo lectura; el rol se valida en el servidor):
-//   GET indicador/bodega                      → conteos de hoy
-//   GET indicador/operacion/{desde}/{hasta}   → { periodo, resumen, incidentes, equipos[] }  (fechas AAAA-MM-DD)
-// Los números llegan como texto ("198", "20.00"): aquí se convierten con Number().
-// Sin librerías: barras con Bootstrap/HTML. Todo dato de la API se escribe con crear()/textContent.
 
 import { api } from '../api.js';
 import { crear, insignia, formatearMoneda, mostrarAlerta, setCargando } from '../ui.js';

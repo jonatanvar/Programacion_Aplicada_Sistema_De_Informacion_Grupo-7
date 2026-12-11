@@ -108,7 +108,7 @@ class ReservaModel extends connectionDB
     final public static function confirmar(int $id, float $monto, string $formaPago, int $idUsuario)
     {
         try {
-            $con  = self::getConnection();   // misma conexión para leer los parámetros OUT
+            $con  = self::getConnection();  
             $stmt = $con->prepare(
                 'CALL sp_reserva_confirmar(:id, :u, :monto, :forma, :pa, :pd,
                                            @id_contrato, @numero, @deposito, @minimo, @codigo, @mensaje)'
@@ -151,11 +151,11 @@ class ReservaModel extends connectionDB
                         $out['mensaje'] ?? 'La fecha de inicio de la reserva ya pasó.'
                     );
 
-                case 'ERROR_BD':             // A4: el procedimiento ya deshizo todo
+                case 'ERROR_BD':             
                     error_log("ReservaModel::confirmar -> rollback en la reserva $id");
                     die(json_encode(responseHTTP::status500()));
 
-                default:                     // NO_EXISTE, ESTADO, YA_CONFIRMADA, SIN_EQUIPOS, ANTICIPO (A2)
+                default:                     
                     return responseHTTP::status400($out['mensaje'] ?? 'No se pudo confirmar la reserva.');
             }
         } catch (\PDOException $e) {
@@ -163,9 +163,7 @@ class ReservaModel extends connectionDB
         }
     }
 
-    /* ---------- CU-11: cambiar fechas ----------
-       Con $confirmar = false solo muestra la vista previa (disponibilidad, cargo y nuevo total);
-       con true aplica el cambio y emite una nueva versión del contrato. */
+    /* ---------- CU-11: cambiar fechas ---------- */
     final public static function cambiarFechas(
         int $id, string $ini, string $fin, bool $exonerar, bool $confirmar, int $idUsuario
     ) {
@@ -234,8 +232,7 @@ class ReservaModel extends connectionDB
         }
     }
 
-    /* ---------- CU-11: cancelar ----------
-       Con $confirmar = false solo calcula la penalización; con true cancela. */
+    /* ---------- CU-11: cancelar ---------- */
     final public static function cancelar(
         int $id, string $motivo, bool $exonerar, bool $confirmar, int $idUsuario
     ) {
@@ -286,7 +283,7 @@ class ReservaModel extends connectionDB
                     error_log("ReservaModel::cancelar -> rollback en la reserva $id");
                     die(json_encode(responseHTTP::status500()));
 
-                default:                     // NO_EXISTE, ESTADO, EN_CURSO (A6), POLITICA
+                default:                     
                     return responseHTTP::status400($o['mensaje'] ?? 'No se pudo cancelar la reserva.');
             }
         } catch (\PDOException $e) {

@@ -84,7 +84,7 @@ Antes de instalar o ejecutar el sistema, verifique que su equipo cumpla con los 
 
 ---
 
-## 🚀 4. Guía de Instalación y Orden de Ejecución (Paso a Paso)
+##  4. Guía de Instalación y Orden de Ejecución (Paso a Paso)
 
 Siga estrictamente este orden para dejar el sistema operativo desde cero.
 

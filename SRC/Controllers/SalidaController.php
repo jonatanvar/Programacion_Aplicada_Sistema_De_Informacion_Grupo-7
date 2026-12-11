@@ -7,12 +7,6 @@ use App\Models\SalidaModel;
 
 /**
  * CU-13 · Registrar salida de equipos
- * Permisos (matriz "Salida y devolución"): Bodega crea y lee; Administrador solo lee;
- * Ventas y Técnico no tienen acceso.
- * Excepción del CU (RN-06): el Administrador autoriza una salida incompleta.
- *
- * Las listas de verificación son un historial: no se modifican ni se borran,
- * por eso no hay PUT ni DELETE (esas rutas responden 404).
  */
 class SalidaController
 {

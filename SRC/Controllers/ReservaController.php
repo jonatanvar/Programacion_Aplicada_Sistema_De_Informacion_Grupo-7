@@ -279,7 +279,6 @@ class ReservaController
     }
 
     // POST reserva/{id}/confirmar (Administrador y Ventas) - CU-09
-    // Cuerpo: {"monto_anticipo": 315, "forma_pago": "Efectivo"}
     final public function confirmar(string $endpoint)
 {
     if ($this->method === 'post' && $endpoint === $this->route) {
@@ -329,8 +328,7 @@ class ReservaController
     }
 }
     // POST reserva/{id}/fechas (Administrador y Ventas) - CU-11, cambiar fechas
-    // Cuerpo: {"fecha_inicio":"2027-01-12","fecha_fin":"2027-01-14","confirmar":false,"exonerar_penalizacion":false}
-    // Sin "confirmar": true solo devuelve la vista previa.
+    
     final public function cambiarFechas(string $endpoint)
     {
         if ($this->method === 'post' && $endpoint === $this->route) {
@@ -363,8 +361,6 @@ class ReservaController
     }
 
     // POST reserva/{id}/cancelar (Administrador y Ventas) - CU-11, cancelar
-    // Cuerpo: {"motivo":"El cliente ya no lo necesita","confirmar":false,"exonerar_penalizacion":false}
-    // Sin "confirmar": true solo devuelve la penalización calculada.
     final public function cancelar(string $endpoint)
     {
         if ($this->method === 'post' && $endpoint === $this->route) {
@@ -381,7 +377,7 @@ class ReservaController
                 $exonerar = self::aBool($this->data['exonerar_penalizacion'] ?? false);
                 $this->exigirAdminSiHayExcepcion($exonerar, $rol);
 
-                $idUsuario = (int) (Security::getDataJwt()['id_usuario'] ?? 0); // del JWT, nunca del body
+                $idUsuario = (int) (Security::getDataJwt()['id_usuario'] ?? 0); 
 
                 echo json_encode(ReservaModel::cancelar(
                     (int) $id,

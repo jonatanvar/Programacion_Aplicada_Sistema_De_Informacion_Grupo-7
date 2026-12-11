@@ -1,14 +1,6 @@
 // modulos/identificar.js — CU-23 Identificar equipo por código (Módulo Salida y devolución).
 // Actor: Bodega (3) y Administrador (1). El lector de código de barras funciona como un teclado:
 // escribe el código y pulsa Enter, así que este formulario sirve igual para escribir o escanear.
-// FUERA DE ALCANCE: generar o imprimir etiquetas; solo se identifica a partir de un código ya existente.
-//
-// Ruta: GET equipo/codigo/{codigo}  (1, 3)
-//   200 → equipo (+ "alerta": texto si está de Baja o en Mantenimiento, o null)
-//   400 → "No existe un equipo con ese código." (A1) o "Código inválido: …"
-//
-// `crearIdentificador({ alIdentificar })` es reutilizable: Salida y Devolución pueden incrustarlo
-// y recibir el equipo en `alIdentificar(equipo)`.
 
 import { api } from '../api.js';
 import { crear, insignia, setCargando, formatearMoneda, abrirModal } from '../ui.js';

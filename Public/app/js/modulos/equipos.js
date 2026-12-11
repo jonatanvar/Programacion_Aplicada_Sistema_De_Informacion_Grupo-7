@@ -1,10 +1,7 @@
 // modulos/equipos.js — CU-03 Gestionar equipos y kits (Módulo Catálogo y kits).
 // Pantalla con dos pestañas: Equipos (este archivo) y Kits (kits.js).
 // Escribir (crear / editar / dar de baja): solo Administrador. Ventas y Bodega solo consultan.
-//
-// Contrato Equipos (EquipoController/EquipoModel):
-//   GET equipo · GET equipo/{id} (incluye "kits") · POST equipo · PUT equipo/{id} · DELETE equipo/{id} (baja lógica)
-//   Cuerpo: codigo, numero_serie, nombre, id_categoria, id_estado_equipo, costo_adquisicion, tarifa_dia, fecha_adquisicion (opcional AAAA-MM-DD)
+
 
 import { api } from '../api.js';
 import { iniciarCrud } from '../crud.js';

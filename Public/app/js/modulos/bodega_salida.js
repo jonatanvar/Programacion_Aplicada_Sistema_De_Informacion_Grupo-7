@@ -1,10 +1,3 @@
-// modulos/bodega_salida.js — CU-13 Registrar salida de equipos (pestaña "Salida" de Bodega).
-//
-// Contrato (SalidaController):
-//   GET salida/reserva/{id}  → contrato con equipos, equipos_no_disponibles, salida_incompleta_autorizada
-//   POST salida              → { id_reserva, codigo, condicion, accesorios, observaciones, fotos[], firma_cliente:true }
-//   POST salida/autorizar/{id} (solo Administrador) → { motivo }  (RN-06: salida incompleta)
-//   GET salida / GET salida/{id} → historial y detalle (con fotos)
 
 import { api } from '../api.js';
 import { abrirFormulario } from '../crud.js';

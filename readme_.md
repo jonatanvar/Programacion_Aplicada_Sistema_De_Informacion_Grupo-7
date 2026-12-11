@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎬 AudioVisual Pro — Sistema de Gestión de Alquiler de Equipo Audiovisual y Producción de Eventos
+#  AudioVisual Pro — Sistema de Gestión de Alquiler de Equipo Audiovisual y Producción de Eventos
 
 ### Proyecto 7 · Análisis y Diseño del Sistema de Información
 
@@ -10,7 +10,7 @@
 [![MySQL](https://img.shields.io/badge/MySQL-8.0_(29_Tablas_%7C_145%2B_SP)-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](#)
 [![Frontend](https://img.shields.io/badge/Frontend-SPA_ES_Modules_%2B_Bootstrap_5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](#)
 
-> **📌 Nota importante de visualización:**  
+> ** Nota importante de visualización:**  
 > Para apreciar correctamente las tablas, los diagramas de flujo, los árboles de directorios y el formato visual de esta documentación, **se recomienda encarecidamente leer este `README.md` directamente desde el repositorio oficial en GitHub** o abrirlo en **Obsidian** (modo vista previa / lectura). Evite abrirlo en editores de texto plano como el Bloc de notas, ya que no renderizan Markdown.  
 > 🔗 **Repositorio oficial en GitHub:** [https://github.com/jonatanvar/Programacion_Aplicada_Sistema_De_Informacion_Grupo-7](https://github.com/jonatanvar/Programacion_Aplicada_Sistema_De_Informacion_Grupo-7)
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 🏛️ 1. Información Institucional y Equipo de Desarrollo (Grupo 7)
+##  1. Información Institucional y Equipo de Desarrollo (Grupo 7)
 
 | Campo | Detalle |
 | :--- | :--- |
@@ -30,7 +30,7 @@
 | **Catedrático** | **Obed Humberto Martínez Reyes** |
 | **Repositorio GitHub** | [https://github.com/jonatanvar/Programacion_Aplicada_Sistema_De_Informacion_Grupo-7.git](https://github.com/jonatanvar/Programacion_Aplicada_Sistema_De_Informacion_Grupo-7.git) |
 
-### 👥 Integrantes del Grupo 7
+###  Integrantes del Grupo 7
 
 | N.º | Nombre Completo del Integrante | Número de Cuenta |
 | :---: | :--- | :---: |
@@ -42,17 +42,17 @@
 
 ---
 
-## 📖 2. Descripción General del Sistema
+##  2. Descripción General del Sistema
 
 **AudioVisual Pro** es un sistema de información web integral diseñado para administrar la operación completa de una empresa dedicada al **alquiler de equipo audiovisual** (sonido, iluminación, cámaras, pantallas y mobiliario) y a la **producción de eventos** (bodas, conciertos, conferencias y eventos corporativos), incluyendo la asignación del personal técnico especializado que opera los equipos.
 
-### 🎯 Problemática que resuelve
+###  Problemática que resuelve
 Anteriormente, el control de inventario (superior a **300 equipos**, individuales y agrupados en *kits*) y las fechas de alquiler se gestionaban de forma manual o en calendarios compartidos, generando:
 * **Reservas duplicadas** del mismo equipo o *kit* en fechas superpuestas.
 * **Falta de trazabilidad** sobre qué cliente o responsable utilizó un equipo que regresó dañado o incompleto.
 * **Desconocimiento de rentabilidad real**, sin métricas claras sobre utilización, retorno de inversión (ROI) o gastos de mantenimiento por equipo.
 
-### ✨ Alcance y Capacidades Principales
+###  Alcance y Capacidades Principales
 1. **Catálogo y Kits:** Gestión de más de 300 equipos con código único, número de serie, categoría, costo de adquisición, tarifa diaria y estado, además de paquetes (*kits*) con tarifa propia.
 2. **Disponibilidad por Fechas en Tiempo Real:** Verificación automática mediante procedimientos almacenados en MySQL y peticiones asíncronas (`fetch` / AJAX) que detectan solapamientos con reservas activas, mantenimientos y eventos.
 3. **Ciclo Comercial Completo:** Cotizaciones con versionado, descuentos automáticos (por volumen y temporada baja), cálculo de transporte y personal técnico, y conversión directa a reserva.
@@ -65,7 +65,7 @@ Anteriormente, el control de inventario (superior a **300 equipos**, individuale
 
 ---
 
-## 🛠️ 3. Requisitos Técnicos del Entorno
+##  3. Requisitos Técnicos del Entorno
 
 Antes de instalar o ejecutar el sistema, verifique que su equipo cumpla con los siguientes componentes:
 
@@ -77,7 +77,7 @@ Antes de instalar o ejecutar el sistema, verifique que su equipo cumpla con los 
 | **Cliente SQL** | MySQL Workbench o CLI `mysql` | También compatible con phpMyAdmin configurado sobre MySQL 8.0. |
 | **Navegador Web** | Chrome, Edge, Firefox o Brave | Todas las librerías frontend (Bootstrap 5, Icons, Chart.js) son locales; **funciona sin internet**. |
 
-> ⚠️ **Advertencia crítica sobre el motor de base de datos (MySQL 8.0 vs. MariaDB):**  
+>  **Advertencia crítica sobre el motor de base de datos (MySQL 8.0 vs. MariaDB):**  
 > Varios procedimientos almacenados de reservas utilizan funciones nativas de MySQL 8.0 como `JSON_TABLE` y `JSON_ARRAYAGG`, las cuales **no existen en MariaDB anterior a la versión 10.6**. El servidor incluido por defecto en instalaciones antiguas de XAMPP suele ser MariaDB 10.4.  
 > * Para comprobar su versión ejecute: `SELECT VERSION();`  
 > * Si tiene dos servicios instalados (por ejemplo, XAMPP y MySQL Server 8.0), asegúrese de que **únicamente MySQL 8.0** esté activo en el puerto `3306`.
@@ -101,7 +101,7 @@ Siga estrictamente este orden para dejar el sistema operativo desde cero.
 
 ### Paso 2: Preparar la Base de Datos (`alquiler_audiovisual`)
 
-#### 🛡️ Antes de empezar: Respaldo preventivo (opcional pero recomendado)
+####  Antes de empezar: Respaldo preventivo (opcional pero recomendado)
 El script `01 tablas.sql` inicia con `DROP DATABASE IF EXISTS alquiler_audiovisual;`, lo que elimina cualquier base de datos previa con ese nombre para reconstruirla limpia. Las demás bases de datos del servidor **no se tocan**.
 
 * Para verificar si ya existe una base previa:
@@ -113,7 +113,7 @@ El script `01 tablas.sql` inicia con `DROP DATABASE IF EXISTS alquiler_audiovisu
   mysqldump -u root -p alquiler_audiovisual > respaldo_alquiler_audiovisual.sql
   ```
 
-#### 📋 Orden obligatorio de ejecución de los 4 scripts SQL (`SRC/DB/`)
+####  Orden obligatorio de ejecución de los 4 scripts SQL (`SRC/DB/`)
 
 No es necesario crear la base de datos manualmente; el primer script la crea automáticamente. **El orden es estricto: `01 → 02 → 03 → 04`.**
 
@@ -129,7 +129,7 @@ No es necesario crear la base de datos manualmente; el primer script la crea aut
 | **3** | `03 Datos iniciales.sql` | Inserta los catálogos esenciales (roles, estados, categorías, especialidades, políticas de cancelación), los **5 usuarios del sistema** y el personal técnico base. | Sí, no duplica registros. |
 | **4** | `04 datos prueba.sql` | Carga clientes, **300 equipos** distribuidos por categoría, *kits*, reservas, cotizaciones, mantenimientos y escenarios listos para probar. | Sí, restaura el estado inicial de pruebas. |
 
-#### 💻 Cómo cargar los scripts SQL
+####  Cómo cargar los scripts SQL
 
 * **Opción A — MySQL Workbench (Windows, macOS o Linux):**
   1. Conéctese a su servidor **MySQL 8.0** (`127.0.0.1`, puerto `3306`).
@@ -148,7 +148,7 @@ No es necesario crear la base de datos manualmente; el primer script la crea aut
   ```
   *(Nota: En PowerShell de Windows el operador `<` no funciona para redirección de archivos; utilice siempre el comando `source` dentro del cliente `mysql`).*
 
-#### ✅ Verificación de integridad de la base de datos
+####  Verificación de integridad de la base de datos
 Ejecute estas consultas para confirmar que la carga finalizó correctamente:
 
 ```sql
@@ -212,14 +212,14 @@ El sistema utiliza el servidor web embebido de PHP apuntando directamente a la c
    ```
 3. Abra su navegador en: **[http://localhost:8000/app/index.html](http://localhost:8000/app/index.html)**
 
-#### 📝 Notas operativas de arranque
+####  Notas operativas de arranque
 * **Puerto único:** No deje dos terminales o servidores ocupando el puerto `8000` simultáneamente.
 * **Diagnóstico rápido:** Si el inicio de sesión falla, confirme que MySQL esté encendido, que los datos de `.env` sean correctos y revise el archivo de registro `SRC/Logs/php-error.log`.
 * **Actualización de SQL:** Si modifica algún procedimiento almacenado, vuelva a ejecutar `SRC/DB/02 procedimientos.sql`.
 
 ---
 
-## 🔑 5. Credenciales y Usuarios de Prueba
+##  5. Credenciales y Usuarios de Prueba
 
 Tras ejecutar `03 Datos iniciales.sql`, el sistema cuenta con **5 usuarios preconfigurados** para probar cada uno de los roles y flujos operativos:
 
@@ -233,13 +233,13 @@ Tras ejecutar `03 Datos iniciales.sql`, el sistema cuenta con **5 usuarios preco
 
 ---
 
-## 🏗️ 6. Arquitectura y Estructura de Directorios del Proyecto
+##  6. Arquitectura y Estructura de Directorios del Proyecto
 
 El sistema sigue una arquitectura desacoplada **Cliente-Servidor**:
 * **Backend:** API REST en **PHP puro (8.0+)** bajo patrón **MVC + Procedimientos Almacenados**, con punto de entrada único (`Public/index.php`) y autenticación sin estado mediante **JWT (HS256)**.
 * **Frontend:** Aplicación de una sola página (**SPA**) construida con **HTML5, CSS3, JavaScript nativo (ES Modules)** y **Bootstrap 5** 100 % local (sin dependencias externas por CDN).
 
-### 🌳 Árbol General del Proyecto
+###  Árbol General del Proyecto
 
 ```text
 Proyecto/
@@ -324,9 +324,9 @@ Proyecto/
 
 ---
 
-## 🔄 7. Flujo Interno de Ejecución (Backend y Frontend)
+##  7. Flujo Interno de Ejecución (Backend y Frontend)
 
-### ⚙️ Ciclo de una Petición en el Backend (`API REST`)
+###  Ciclo de una Petición en el Backend (`API REST`)
 
 ```text
   Cliente (SPA / Thunder Client)
@@ -357,7 +357,7 @@ Proyecto/
       └───────────────────┘
 ```
 
-### 🖥️ Ciclo de Navegación en el Frontend (`Public/app/js/shell.js`)
+###  Ciclo de Navegación en el Frontend (`Public/app/js/shell.js`)
 
 ```text
   app.html ──► shell.js (arrancar())
@@ -374,7 +374,7 @@ Proyecto/
 
 ---
 
-## ⚖️ 8. Reglas de Negocio Implementadas (`RN-01` a `RN-16`)
+##  8. Reglas de Negocio Implementadas (`RN-01` a `RN-16`)
 
 El sistema aplica y valida tanto en `SRC/Config/Reglas.php` como en los procedimientos almacenados de MySQL las siguientes reglas de negocio:
 
@@ -399,7 +399,7 @@ El sistema aplica y valida tanto en `SRC/Config/Reglas.php` como en los procedim
 
 ---
 
-## 🧩 9. Módulos del Sistema y Matriz de Acceso por Rol
+##  9. Módulos del Sistema y Matriz de Acceso por Rol
 
 | Módulo | Pantalla Frontend (`Public/app/js/modulos/`) | Endpoints API (`SRC/Routes/`) | Admin (1) | Ventas (2) | Bodega (3) | Técnico (4) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -421,7 +421,7 @@ El sistema aplica y valida tanto en `SRC/Config/Reglas.php` como en los procedim
 
 ---
 
-## 🔐 10. Medidas de Seguridad Implementadas
+##  10. Medidas de Seguridad Implementadas
 
 * **Autenticación JWT (`HS256`):** Cada petición protegida exige la cabecera `Authorization: Bearer <token>`, validada en el servidor por `Security.php`.
 * **Almacenamiento volátil en cliente:** El token se almacena en `sessionStorage`, eliminándose automáticamente al cerrar la pestaña o navegador.
@@ -432,9 +432,9 @@ El sistema aplica y valida tanto en `SRC/Config/Reglas.php` como en los procedim
 
 ---
 
-## 🧪 11. Metodología de Trabajo, Pruebas y Problemas Resueltos
+##  11. Metodología de Trabajo, Pruebas y Problemas Resueltos
 
-### 🔄 Organización en 5 Ciclos de Desarrollo
+###  Organización en 5 Ciclos de Desarrollo
 El equipo dividió la construcción del sistema en **5 ciclos incrementales**:
 1. **Ciclo 1:** Seguridad, usuarios, roles, catálogo de equipos, *kits* y clientes.
 2. **Ciclo 2:** Consulta de disponibilidad por rango de fechas y módulo de cotizaciones con versionado.
@@ -444,7 +444,7 @@ El equipo dividió la construcción del sistema en **5 ciclos incrementales**:
 
 Para cada módulo se siguió un flujo estandarizado: **Procedimiento Almacenado (SQL) → Modelo (PDO) → Controlador (Validaciones/Roles) → Ruta (`SRC/Routes/`) → Pruebas de API con Thunder Client** (validando respuestas `200`, `201`, `400`, `401`, `403` y `404`).
 
-### 🛠️ Incidencias Detectadas y Resueltas durante el Desarrollo
+###  Incidencias Detectadas y Resueltas durante el Desarrollo
 
 | Incidencia / Hallazgo | Causa Raíz | Solución Aplicada |
 | :--- | :--- | :--- |
@@ -457,7 +457,7 @@ Para cada módulo se siguió un flujo estandarizado: **Procedimiento Almacenado 
 
 ---
 
-## 🩺 12. Solución de Problemas Frecuentes (Troubleshooting)
+##  12. Solución de Problemas Frecuentes (Troubleshooting)
 
 | Síntoma / Mensaje | Causa Probable | Solución |
 | :--- | :--- | :--- |
@@ -470,7 +470,7 @@ Para cada módulo se siguió un flujo estandarizado: **Procedimiento Almacenado 
 
 ---
 
-## 📌 13. Notas Finales y Decisiones de Diseño Conocidas
+##  13. Notas Finales y Decisiones de Diseño Conocidas
 
 * **Cotizaciones con personal técnico:** Se incorporó la columna `costo_personal` en `version_cotizacion` (`01 tablas.sql`) para desglosar el costo operativo de técnicos asignados.
 * **Estado `Pendiente` en reservas:** Además de los 4 estados operativos principales (`Confirmada`, `En curso`, `Finalizada`, `Cancelada`), existe el estado `Pendiente` para reservas recién generadas desde una cotización antes de registrar su anticipo.

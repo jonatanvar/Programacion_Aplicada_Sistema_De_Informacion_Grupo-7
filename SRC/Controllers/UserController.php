@@ -226,10 +226,6 @@ class UserController
 
     /**
      * Valida los tipos de los campos antes de realizar operaciones
-     * de texto. Los campos de texto deben llegar como strings reales.
-     *
-     * Los campos rol y activo pueden llegar como números o strings,
-     * para conservar la compatibilidad con el formato JSON existente.
      */
     private function normalizarCampos(array $d, array $campos): array
     {

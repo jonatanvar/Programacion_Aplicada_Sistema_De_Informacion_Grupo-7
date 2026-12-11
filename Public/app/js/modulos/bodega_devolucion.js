@@ -1,10 +1,3 @@
-// modulos/bodega_devolucion.js — CU-14 Registrar devolución de equipos (pestaña "Devolución" de Bodega).
-//
-// Contrato (DevolucionController):
-//   GET devolucion/reserva/{id} → equipos con salida_registrada / devolucion_registrada, dias_retraso_hoy
-//   POST devolucion → { id_reserva, codigo, condicion, accesorios, hay_dano, hay_faltante, descripcion, fotos[] }
-//       con daño/faltante se crea un incidente; el equipo pasa a Mantenimiento si está dañado.
-//   GET devolucion / GET devolucion/{id} → historial y detalle
 
 import { api } from '../api.js';
 import {

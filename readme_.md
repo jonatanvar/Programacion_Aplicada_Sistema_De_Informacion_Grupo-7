@@ -2,7 +2,7 @@
 
 #  AudioVisual Pro — Sistema de Gestión de Alquiler de Equipo Audiovisual y Producción de Eventos
 
-### Proyecto 7 · Análisis y Diseño del Sistema de Información
+### Grupo 7 · Entrega Final del Sistema de Información
 
 [![UNAH](https://img.shields.io/badge/UNAH-Facultad_de_Ciencias_Econ%C3%B3micas-003366?style=for-the-badge)](https://www.unah.edu.hn/)
 [![Asignatura](https://img.shields.io/badge/Programaci%C3%B3n_Aplicada-Secci%C3%B3n_0800-1E6091?style=for-the-badge)](#)

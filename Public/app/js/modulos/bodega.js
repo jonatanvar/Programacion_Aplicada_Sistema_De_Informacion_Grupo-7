@@ -1,7 +1,4 @@
-// modulos/bodega.js — Módulo 4 "Operación y mantenimiento" (parte Bodega): CU-13 Salida, CU-14 Devolución, CU-15 Liquidación.
-// Pantalla con tres pestañas, igual que equipos.js. Cada pestaña vive en su archivo:
-//   bodega_salida.js · bodega_devolucion.js · bodega_liquidacion.js (y bodega_comun.js con lo compartido).
-// Roles: Administrador (1) y Bodega (3). Autorizar salida incompleta y ajustar cargos: solo Administrador.
+
 
 import { crear } from '../ui.js';
 import { montarSalida } from './bodega_salida.js';

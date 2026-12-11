@@ -2,13 +2,6 @@
 // Pantalla con dos pestañas:
 //   1) Técnicos: lista, crear, editar y dar de baja (baja lógica).
 //   2) Asignaciones: ver asignaciones, asignar un técnico a un evento y reasignar.
-//
-// Contrato de la API (TecnicoController / AsignacionController):
-//   GET tecnico · GET tecnico/especialidades · POST tecnico · PUT tecnico/{id} · DELETE tecnico/{id}
-//     POST: nombre, id_especialidad, tarifa_dia, telefono (opcional), id_usuario (opcional)
-//     PUT : lo mismo + activo (0 o 1); id_usuario es obligatorio (número o null)
-//   GET asignacion · GET asignacion/eventos · GET asignacion/disponibles/{id_evento}[/{id_especialidad}]
-//   POST asignacion {id_evento, id_tecnico} · PUT asignacion/{id} {id_tecnico}
 //   RN-13: el pago es tarifa por día × días del evento. RN-14: un técnico no puede tener eventos con fechas cruzadas.
 
 import { api } from '../api.js';

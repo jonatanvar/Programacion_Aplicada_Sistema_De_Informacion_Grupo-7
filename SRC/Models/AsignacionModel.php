@@ -72,7 +72,6 @@ class AsignacionModel extends connectionDB
     }
 
     /* ---------- Escritura ---------- */
-    // $id null = nueva asignación; con valor = reasignar o revisar fechas (A4)
     final public static function guardar(?int $id, ?int $evento, int $tecnico, int $usuario)
     {
         try {

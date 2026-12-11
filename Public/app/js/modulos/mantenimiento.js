@@ -1,17 +1,6 @@
 // modulos/mantenimiento.js — CU-16 Mantenimiento preventivo y CU-17 Mantenimiento correctivo (Módulo Operación y mantenimiento).
 // Pantalla con dos pestañas: Mantenimientos (lista + acciones) y Proveedores.
 // Roles que ven el módulo: Administrador (1) y Bodega (3).
-//   Administrador: programa preventivos, inicia, finaliza, da de baja y cancela.
-//   Bodega: registra correctivos, edita y finaliza correctivos (costo mayor al costo del equipo → solo Administrador).
-//
-// Contrato (MantenimientoController):
-//   GET mantenimiento · GET mantenimiento/{id} · GET mantenimiento/equipo/{id_equipo} (historial) · GET mantenimiento/proveedor
-//   POST mantenimiento   Preventivo: { tipo, id_equipo, criterio:'Fecha'|'Uso', dias_uso_limite?, fecha_inicio, fecha_fin, observaciones?, id_proveedor? }
-//                        Correctivo: { tipo, id_equipo, falla, fecha_inicio? (no futura), id_proveedor? }  (el equipo debe estar en Mantenimiento)
-//   PUT mantenimiento/{id}                 cambia proveedor, falla/observaciones, criterio, límite o fechas
-//   PATCH mantenimiento/iniciar/{id}       (Admin)  · PATCH mantenimiento/finalizar/{id} { costo, fecha_fin?, id_proveedor? }
-//   PATCH mantenimiento/baja/{id} { motivo } (Admin, solo correctivo En proceso) · DELETE mantenimiento/{id} (Admin, cancela Programado)
-//   POST mantenimiento/proveedor { nombre, telefono?, correo? }
 
 import { api } from '../api.js';
 import { iniciarCrud, abrirFormulario } from '../crud.js';

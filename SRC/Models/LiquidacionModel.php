@@ -6,12 +6,6 @@ use App\DB\connectionDB;
 
 /**
  * CU-15 · Liquidar cargos y depósito (y cargos por daño o faltante).
- * La liquidación la hace sp_liquidacion_liquidar (script 30), que es transaccional:
- * suma los cargos, calcula el saldo contra el depósito y finaliza la reserva.
- * Solo exige devolver los equipos que SALIERON (RN-06: un equipo que nunca salió, con
- * salida incompleta autorizada por el Administrador, no bloquea la liquidación).
- * Este modelo agrega la consulta previa, el registro de cargos, el ajuste (A3)
- * y el pago del saldo.
  */
 class LiquidacionModel extends connectionDB
 {
@@ -32,7 +26,6 @@ class LiquidacionModel extends connectionDB
     }
 
     // Llama a un procedimiento con parámetros OUT usando UNA sola conexión
-    // (las variables @x viven en la conexión, por eso no se llama getConnection() dos veces)
     private static function ejecutarOut(string $sql, array $params, array $outs): array
     {
         $con  = self::getConnection();
@@ -181,7 +174,6 @@ class LiquidacionModel extends connectionDB
     }
 
     /* ---------- Cargos ---------- */
-    // $d: id_reserva, id_incidente (o null), concepto, monto
     final public static function postCargo(array $d, int $idUsuario)
     {
         try {

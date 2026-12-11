@@ -8,12 +8,6 @@ use App\Models\IndicadorModel;
 /**
  * Dashboard · Indicadores de operación (solo lectura).
  * Permisos: Administrador ve todo. Bodega ve estado de la bodega, costo de mantenimiento
- * e incidentes (sin ingresos, utilización ni retorno de inversión). Ventas y Técnico: 403.
- * El rol sale del JWT, nunca del cuerpo ni de la URL.
- *
- *   GET indicador/bodega                        estado de la bodega (hoy)        (Admin, Bodega)
- *   GET indicador/operacion/{desde}/{hasta}     indicadores por equipo y tasa de  (Admin, Bodega)
- *                                               incidentes; fechas AAAA-MM-DD
  */
 class IndicadorController
 {

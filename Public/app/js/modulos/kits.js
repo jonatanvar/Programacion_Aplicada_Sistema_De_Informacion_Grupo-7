@@ -1,9 +1,5 @@
 // modulos/kits.js — parte "Kits" del CU-03 (Gestionar equipos y kits).
 // Lo usa equipos.js (pestaña Kits). Contrato: backend KitController/KitModel.
-//   GET kit · GET kit/{id} (incluye "equipos") · POST kit {codigo,nombre,tarifa_dia,equipos:[ids]}
-//   PUT kit/{id} {codigo,nombre,tarifa_dia,activo} · DELETE kit/{id} (baja lógica)
-//   POST kit/{id}/equipo {id_equipo} · DELETE kit/{id}/equipo/{id_equipo}
-// Escribir: solo Administrador (rol 1). Ventas y Bodega solo consultan.
 
 import { api } from '../api.js';
 import {
